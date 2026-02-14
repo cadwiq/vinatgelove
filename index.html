@@ -17,7 +17,7 @@ text-align:center;
 overflow-x:hidden;
 }
 
-/* ===== TWO BACKGROUND IMAGES WITH FADE ===== */
+/* TWO BACKGROUND IMAGES */
 
 body::before,
 body::after{
@@ -34,12 +34,12 @@ transition:opacity 4s ease-in-out;
 }
 
 body::before{
-background-image:url('bg1.jpg'); /* Your First Background */
+background-image:url('bg1.jpg');
 animation:fade1 18s infinite;
 }
 
 body::after{
-background-image:url('bg2.jpg'); /* Your Second Background */
+background-image:url('bg2.jpg');
 animation:fade2 18s infinite;
 }
 
@@ -53,7 +53,6 @@ animation:fade2 18s infinite;
 25%,75%{opacity:1;}
 }
 
-/* warm vintage overlay */
 .overlay{
 position:fixed;
 top:0;
@@ -63,8 +62,6 @@ height:100%;
 background:rgba(255,245,230,0.92);
 z-index:-1;
 }
-
-/* ========================= */
 
 section{
 min-height:100vh;
@@ -76,11 +73,6 @@ padding:40px 20px;
 }
 
 .hidden{display:none;}
-
-h1,h2{
-font-weight:700;
-letter-spacing:1px;
-}
 
 .story{
 max-width:650px;
@@ -154,8 +146,6 @@ font-size:14px;
 word-break:break-all;
 }
 
-/* subtle falling hearts */
-
 .heart{
 position:fixed;
 top:-10px;
@@ -174,7 +164,6 @@ to{transform:translateY(110vh);}
 
 <div class="overlay"></div>
 
-<!-- LINK GENERATOR -->
 <section id="generator">
 <h1>Create Her Vintage Link 🕯</h1>
 <input type="text" id="herName" placeholder="Enter her name">
@@ -182,26 +171,25 @@ to{transform:translateY(110vh);}
 <div class="linkBox" id="generatedLink"></div>
 </section>
 
-<!-- CONFESSION FLOW -->
-
 <section id="page1" class="hidden">
 <h1 id="nameTitle"></h1>
 <div class="story">
-Years ago, in school corridors,
-there was something I never said.
+In the same school corridors,
+where we still pass each other quietly...
 
-Today, I will.
+There’s something I’ve been meaning to say.
 </div>
 <button class="btn" onclick="next1()">Read It</button>
 </section>
 
 <section id="page2" class="hidden">
-<h2>This is not childish.</h2>
+<h2>This is not random.</h2>
 <div class="story">
-This is not impulse.
-Not nostalgia.
+Not a joke.
+Not peer pressure.
+Not immaturity.
 
-This is clarity.
+Just honesty.
 </div>
 <button class="btn" onclick="next2()">Continue</button>
 </section>
@@ -218,7 +206,6 @@ This is clarity.
 <button class="btn" onclick="showSong()">A Song That Says It 🎵</button>
 </section>
 
-<!-- SONG PAGE (QR ONLY) -->
 <section id="page5" class="hidden">
 <h2>Dedicated Song For You 🎶</h2>
 
@@ -240,12 +227,13 @@ Scan this code and listen privately.
 <section id="page7" class="hidden">
 <h1>Good.</h1>
 <div class="story">
-Let’s not rush.
+Let’s keep it respectful.
 
-Let’s start by knowing each other.
-Slowly. Maturely.
+Let’s start slowly.
+Without pressure.
+Without drama.
 
-If you mean it — type <b>"yes"</b>
+If you truly mean it — type <b>"yes"</b>
 
 were you you got the message from to continue further
 </div>
@@ -253,7 +241,6 @@ were you you got the message from to continue further
 
 <script>
 
-/* Get Name from URL */
 const urlParams = new URLSearchParams(window.location.search);
 const name = urlParams.get('name');
 
@@ -263,13 +250,12 @@ document.getElementById("page1").classList.remove("hidden");
 document.getElementById("nameTitle").innerText = name + " 🕯";
 
 document.getElementById("roseText").innerHTML =
-name + ",<br><br>I like you.<br>Strongly. Clearly. Intentionally.<br><br>Not just as a memory from school.<br>But as someone I genuinely admire even today.";
+name + ",<br><br>I respect you a lot.<br>As a senior.<br>As a person.<br><br>And somewhere along the way,<br>that respect quietly turned into something more.<br><br>I genuinely like you.";
 
 document.getElementById("qrBox").innerHTML =
 '<img src="https://quickchart.io/qr?text=https://youtu.be/o_1aF54DO60&size=200">';
 }
 
-/* Generate Link */
 function generateLink(){
 let herName=document.getElementById("herName").value;
 if(herName.trim()==="") return alert("Enter name");
@@ -282,14 +268,13 @@ function next1(){page1.classList.add("hidden");page2.classList.remove("hidden");
 function next2(){
 page2.classList.add("hidden");
 page3.classList.remove("hidden");
-typeWriter(name + ",\n\nI admired you in school.\nSilently.\nRespectfully.\n\nToday I choose honesty.\n\nI like you so much.\nNot as a memory.\nNot as a phase.\nBut as someone I genuinely want to know.");
+typeWriter(name + ",\n\nBeing your junior, I’ve always admired your confidence and presence.\n\nThis isn’t childish attraction.\nIt’s genuine respect.\n\nAnd slowly… it became something more.\n\nI like you.\nHonestly.");
 }
 function showRose(){page3.classList.add("hidden");page4.classList.remove("hidden");}
 function showSong(){page4.classList.add("hidden");page5.classList.remove("hidden");}
 function finalQuestion(){page5.classList.add("hidden");page6.classList.remove("hidden");}
 function sheSaidYes(){page6.classList.add("hidden");page7.classList.remove("hidden");}
 
-/* Moving NO */
 const noBtn=document.getElementById("noBtn");
 noBtn.addEventListener("mouseenter",()=>{
 noBtn.style.position="relative";
@@ -297,7 +282,6 @@ noBtn.style.left=(Math.random()*200-100)+"px";
 noBtn.style.top=(Math.random()*100-50)+"px";
 });
 
-/* Typewriter */
 function typeWriter(text){
 let i=0;
 document.getElementById("letterText").innerHTML="";
@@ -311,7 +295,6 @@ setTimeout(typing,40);
 typing();
 }
 
-/* Falling Hearts */
 setInterval(()=>{
 const heart=document.createElement("div");
 heart.classList.add("heart");
