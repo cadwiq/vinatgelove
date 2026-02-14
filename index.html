@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vintage Confession 🕯</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Playfair Display',serif;
+color:#4b2e2e;
+text-align:center;
+overflow-x:hidden;
+}
+
+/* ===== TWO BACKGROUND IMAGES WITH FADE ===== */
+
+body::before,
+body::after{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background-size:cover;
+background-position:center;
+z-index:-2;
+transition:opacity 4s ease-in-out;
+}
+
+body::before{
+background-image:url('bg1.jpg'); /* Your First Background */
+animation:fade1 18s infinite;
+}
+
+body::after{
+background-image:url('bg2.jpg'); /* Your Second Background */
+animation:fade2 18s infinite;
+}
+
+@keyframes fade1{
+0%,50%,100%{opacity:1;}
+25%,75%{opacity:0;}
+}
+
+@keyframes fade2{
+0%,50%,100%{opacity:0;}
+25%,75%{opacity:1;}
+}
+
+/* warm vintage overlay */
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(255,245,230,0.92);
+z-index:-1;
+}
+
+/* ========================= */
+
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:40px 20px;
+}
+
+.hidden{display:none;}
+
+h1,h2{
+font-weight:700;
+letter-spacing:1px;
+}
+
+.story{
+max-width:650px;
+font-size:18px;
+line-height:1.8;
+padding:30px;
+background:rgba(255,255,255,0.7);
+border-radius:10px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.letter{
+font-family:'Special Elite',cursive;
+background:#fdf6e3;
+padding:30px;
+max-width:650px;
+border-radius:8px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+text-align:left;
+font-size:20px;
+white-space:pre-line;
+}
+
+.btn{
+padding:12px 28px;
+margin:15px;
+border:2px solid #4b2e2e;
+background:transparent;
+color:#4b2e2e;
+cursor:pointer;
+font-size:16px;
+transition:0.3s;
+}
+.btn:hover{
+background:#4b2e2e;
+color:white;
+}
+
+.rose{
+font-size:90px;
+animation:float 3s ease-in-out infinite alternate;
+}
+@keyframes float{
+from{transform:translateY(0);}
+to{transform:translateY(-15px);}
+}
+
+.qr{
+width:230px;
+height:230px;
+background:white;
+display:flex;
+align-items:center;
+justify-content:center;
+margin:20px auto;
+border:3px solid #4b2e2e;
+}
+
+.qr img{width:200px;height:200px;}
+
+input{
+padding:10px;
+font-size:16px;
+border:1px solid #4b2e2e;
+margin:10px;
+}
+
+.linkBox{
+margin-top:15px;
+font-size:14px;
+word-break:break-all;
+}
+
+/* subtle falling hearts */
+
+.heart{
+position:fixed;
+top:-10px;
+color:#a94442;
+opacity:0.5;
+animation:fall linear forwards;
+}
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<!-- LINK GENERATOR -->
+<section id="generator">
+<h1>Create Her Vintage Link 🕯</h1>
+<input type="text" id="herName" placeholder="Enter her name">
+<button class="btn" onclick="generateLink()">Generate Link</button>
+<div class="linkBox" id="generatedLink"></div>
+</section>
+
+<!-- CONFESSION FLOW -->
+
+<section id="page1" class="hidden">
+<h1 id="nameTitle"></h1>
+<div class="story">
+Years ago, in school corridors,
+there was something I never said.
+
+Today, I will.
+</div>
+<button class="btn" onclick="next1()">Read It</button>
+</section>
+
+<section id="page2" class="hidden">
+<h2>This is not childish.</h2>
+<div class="story">
+This is not impulse.
+Not nostalgia.
+
+This is clarity.
+</div>
+<button class="btn" onclick="next2()">Continue</button>
+</section>
+
+<section id="page3" class="hidden">
+<h2>My Words</h2>
+<div class="letter" id="letterText"></div>
+<button class="btn" onclick="showRose()">One More Truth</button>
+</section>
+
+<section id="page4" class="hidden">
+<div class="rose">🌹</div>
+<div class="story" id="roseText"></div>
+<button class="btn" onclick="showSong()">A Song That Says It 🎵</button>
+</section>
+
+<!-- SONG PAGE (QR ONLY) -->
+<section id="page5" class="hidden">
+<h2>Dedicated Song For You 🎶</h2>
+
+<div class="story">
+Scan this code and listen privately.
+</div>
+
+<div class="qr" id="qrBox"></div>
+
+<button class="btn" onclick="finalQuestion()">Final Question</button>
+</section>
+
+<section id="page6" class="hidden">
+<h2>Would you give this a chance?</h2>
+<button class="btn" onclick="sheSaidYes()">Yes.</button>
+<button class="btn" id="noBtn">No.</button>
+</section>
+
+<section id="page7" class="hidden">
+<h1>Good.</h1>
+<div class="story">
+Let’s not rush.
+
+Let’s start by knowing each other.
+Slowly. Maturely.
+
+If you mean it — type <b>"yes"</b>
+
+were you you got the message from to continue further
+</div>
+</section>
+
+<script>
+
+/* Get Name from URL */
+const urlParams = new URLSearchParams(window.location.search);
+const name = urlParams.get('name');
+
+if(name){
+document.getElementById("generator").classList.add("hidden");
+document.getElementById("page1").classList.remove("hidden");
+document.getElementById("nameTitle").innerText = name + " 🕯";
+
+document.getElementById("roseText").innerHTML =
+name + ",<br><br>I like you.<br>Strongly. Clearly. Intentionally.<br><br>Not just as a memory from school.<br>But as someone I genuinely admire even today.";
+
+document.getElementById("qrBox").innerHTML =
+'<img src="https://quickchart.io/qr?text=https://youtu.be/o_1aF54DO60&size=200">';
+}
+
+/* Generate Link */
+function generateLink(){
+let herName=document.getElementById("herName").value;
+if(herName.trim()==="") return alert("Enter name");
+let link=window.location.href.split("?")[0]+"?name="+encodeURIComponent(herName);
+document.getElementById("generatedLink").innerHTML=
+"Send this link:<br><a href='"+link+"'>"+link+"</a>";
+}
+
+function next1(){page1.classList.add("hidden");page2.classList.remove("hidden");}
+function next2(){
+page2.classList.add("hidden");
+page3.classList.remove("hidden");
+typeWriter(name + ",\n\nI admired you in school.\nSilently.\nRespectfully.\n\nToday I choose honesty.\n\nI like you so much.\nNot as a memory.\nNot as a phase.\nBut as someone I genuinely want to know.");
+}
+function showRose(){page3.classList.add("hidden");page4.classList.remove("hidden");}
+function showSong(){page4.classList.add("hidden");page5.classList.remove("hidden");}
+function finalQuestion(){page5.classList.add("hidden");page6.classList.remove("hidden");}
+function sheSaidYes(){page6.classList.add("hidden");page7.classList.remove("hidden");}
+
+/* Moving NO */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseenter",()=>{
+noBtn.style.position="relative";
+noBtn.style.left=(Math.random()*200-100)+"px";
+noBtn.style.top=(Math.random()*100-50)+"px";
+});
+
+/* Typewriter */
+function typeWriter(text){
+let i=0;
+document.getElementById("letterText").innerHTML="";
+function typing(){
+if(i<text.length){
+document.getElementById("letterText").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,40);
+}
+}
+typing();
+}
+
+/* Falling Hearts */
+setInterval(()=>{
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="♥";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(10+Math.random()*15)+"px";
+heart.style.animationDuration=(4+Math.random()*6)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),10000);
+},800);
+
+</script>
+
+</body>
+</html>
